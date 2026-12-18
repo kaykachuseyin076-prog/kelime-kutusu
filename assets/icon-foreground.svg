@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- güvenli alan: merkez ~660px -->
+  <g transform="translate(512 512)">
+    <rect x="-215" y="-215" width="360" height="250" rx="34" fill="#a5b4fc" transform="rotate(-10)"/>
+    <rect x="-190" y="-200" width="380" height="270" rx="36" fill="#ffffff"/>
+    <text x="0" y="-22" font-family="DejaVu Sans, Arial, sans-serif" font-size="150" font-weight="700" text-anchor="middle" fill="#4f46e5">Aa</text>
+    <rect x="-230" y="40" width="460" height="190" rx="40" fill="#f97316"/>
+    <rect x="-230" y="40" width="460" height="56" rx="28" fill="#fb923c"/>
+    <rect x="-60" y="125" width="120" height="44" rx="14" fill="#ffffff"/>
+  </g>
+</svg>
