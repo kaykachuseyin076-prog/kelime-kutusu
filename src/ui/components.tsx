@@ -73,8 +73,33 @@ export function EmptyState({ icon = 'box', title, children }: { icon?: IconName;
   );
 }
 
+/** Açık katmanlar (sayfa/diyalog) yığını: Android geri tuşu önce en üsttekini kapatır. */
+const backStack: (() => void)[] = [];
+
+/** Geri tuşu bir katmanı kapattıysa true döner (App.tsx kullanır). */
+export function closeTopLayer(): boolean {
+  const top = backStack[backStack.length - 1];
+  if (!top) return false;
+  top();
+  return true;
+}
+
+/** Bir ekran kendi geri davranışını eklemek isterse (ör. oturumdan çıkış onayı). */
+export function useBackHandler(active: boolean, handler: () => void) {
+  useEffect(() => {
+    if (!active) return;
+    const fn = () => handler();
+    backStack.push(fn);
+    return () => {
+      const i = backStack.lastIndexOf(fn);
+      if (i >= 0) backStack.splice(i, 1);
+    };
+  }, [active, handler]);
+}
+
 /** Alttan açılan sayfa (modal). */
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title?: ReactNode; children: ReactNode }) {
+  useBackHandler(open, onClose);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();

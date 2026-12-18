@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { HashRouter, Route, Routes, useNavigate } from 'react-router-dom';
 import { App as CapApp } from '@capacitor/app';
 import { BottomNav } from './ui/BottomNav';
+import { closeTopLayer } from './ui/components';
 import { UIProvider } from './ui/toast';
 import { useSettings } from './db/hooks';
 import { isNative } from './platform/native';
@@ -46,6 +47,7 @@ function AndroidBack() {
   useEffect(() => {
     if (!isNative()) return;
     const h = CapApp.addListener('backButton', () => {
+      if (closeTopLayer()) return;
       const hash = window.location.hash.replace(/^#/, '') || '/';
       if (hash === '/') CapApp.exitApp();
       else nav(-1);

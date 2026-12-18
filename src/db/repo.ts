@@ -47,13 +47,16 @@ export async function getSettings(): Promise<Settings> {
 }
 
 export async function updateSettings(patch: Partial<Omit<Settings, 'key'>>): Promise<Settings> {
-  const cur = await getSettings();
-  const next: Settings = { ...cur, ...patch, key: 'app' };
-  await db.settings.put(next);
-  if (patch.directions && patch.directions !== cur.directions) {
-    await applyDirectionSetting(next);
-  }
-  return next;
+  // Okuma + yazma tek işlemde: art arda hızlı değişiklikler birbirini ezmesin.
+  return db.transaction('rw', db.settings, db.cards, async () => {
+    const cur = await getSettings();
+    const next: Settings = { ...cur, ...patch, key: 'app' };
+    await db.settings.put(next);
+    if (patch.directions && patch.directions !== cur.directions) {
+      await applyDirectionSetting(next);
+    }
+    return next;
+  });
 }
 
 /** Yön ayarı değişince kartları askıya al / aç. */
