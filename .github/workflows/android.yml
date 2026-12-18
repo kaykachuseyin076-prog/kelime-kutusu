@@ -1,0 +1,77 @@
+name: APK derle
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      APP_VERSION_CODE: ${{ github.run_number }}
+      APP_VERSION_NAME: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Android SDK bileşenleri
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-37" "platform-tools" > /dev/null
+
+      - name: Bağımlılıklar
+        run: npm ci
+
+      - name: Birim testleri
+        run: npm test
+
+      - name: Web derlemesi
+        run: npm run build
+
+      - name: Capacitor senkronizasyonu
+        run: npx cap sync android
+
+      - name: APK derle
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: APK'yı adlandır
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/*.apk "out/KelimeKutusu-$APP_VERSION_NAME.apk"
+          ls -la out
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: KelimeKutusu-${{ env.APP_VERSION_NAME }}
+          path: out/*.apk
+
+      - name: Sürüm (Release) oluştur
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$APP_VERSION_NAME" out/*.apk \
+            --title "Kelime Kutusu $APP_VERSION_NAME" \
+            --notes "Telefona kurmak için aşağıdaki APK dosyasını indirip açın. Eski sürümün üstüne kurulur, verileriniz korunur." \
+            --target "$GITHUB_SHA" --latest

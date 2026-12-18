@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+coverage/
+e2e/screenshots/
+*.keystore
+!android/app/kelimekutusu.keystore
+*.jks
+keystore.properties
+android/app/release/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+.env

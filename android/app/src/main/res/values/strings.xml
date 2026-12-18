@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kelime Kutusu</string>
+    <string name="title_activity_main">Kelime Kutusu</string>
+    <string name="package_name">app.kelimekutusu</string>
+    <string name="custom_url_scheme">app.kelimekutusu</string>
+</resources>
