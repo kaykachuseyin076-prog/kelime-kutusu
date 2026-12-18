@@ -35,8 +35,11 @@ jobs:
       - name: Android SDK bileşenleri
         run: |
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKM" --licenses > /dev/null || true
-          "$SDKM" "platforms;android-37" "platform-tools" > /dev/null
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          # Paket adı SDK sürümüne göre değişebiliyor (android-37, android-37.0 ...): listeden bul.
+          PKG=$("$SDKM" --list 2>/dev/null | grep -oE 'platforms;android-37[^ |]*' | sort -u | head -1 || true)
+          echo "Bulunan platform paketi: ${PKG:-yok (Gradle kendisi indirecek)}"
+          if [ -n "$PKG" ]; then "$SDKM" "$PKG" > /dev/null; fi
 
       - name: Bağımlılıklar
         run: npm ci
