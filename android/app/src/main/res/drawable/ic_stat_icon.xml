@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bildirim çubuğu simgesi: kart + kutu (beyaz, şeffaf zemin) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M6,3h12a2,2 0,0 1,2 2v6H4V5a2,2 0,0 1,2 -2z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3,12h18v7a2,2 0,0 1,-2 2H5a2,2 0,0 1,-2 -2v-7zM10,15v2h4v-2z" />
+</vector>
