@@ -1,0 +1,22 @@
+term,definition
+get over, atlatmak, üstesinden gelmek
+look after, take care of, bakmak, ilgilenmek
+"run out of","tükenmek, bitmek"
+abandon, terk etmek, bırakmak
+in spite of, -e rağmen, In spite of the rain, we went out.
+"by the way", "bu arada"
+"first of all","her şeyden önce, ilk olarak"
+improve, geliştirmek, iyileştirmek
+reduce, azaltmak
+increase, artırmak, çoğalmak
+avoid, kaçınmak, sakınmak
+borrow, ödünç almak
+lend, ödünç vermek
+complain about, şikayet etmek
+apologize, özür dilemek
+however, ancak, fakat
+therefore, bu yüzden, bu nedenle
+although, -e rağmen, -dığı halde
+whereas, oysa, -iken
+eventually, sonunda, nihayetinde
+"get rid of", "-den kurtulmak"
