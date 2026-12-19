@@ -89,7 +89,10 @@ export async function deleteFolder(id: string): Promise<void> {
 
 // ---------- Setler ----------
 export async function createDeck(name: string, opts: { description?: string; folderId?: string | null } = {}): Promise<Deck> {
-  const now = Date.now();
+  // sortKey saniye hassasiyetinde: aynı saniyede oluşturulan setlerin yeni kartları karışmasın diye
+  // oluşturma zamanını son setten en az 1 sn sonraya kaydır.
+  const lastDeck = await db.decks.orderBy('createdAt').last();
+  const now = Math.max(Date.now(), lastDeck ? lastDeck.createdAt + 1000 : 0);
   const d: Deck = {
     id: newId(),
     name: name.trim() || 'Adsız set',

@@ -1,0 +1,148 @@
+/* Bugün paneli ve günlük oturum ekranları. Yalnızca theme.css değişkenleri. */
+
+/* ---------- Oturum iskeleti ---------- */
+.session-header { gap: 2px; }
+.session-header h1 { font-size: 17px; padding: 0 6px; }
+.session-counter {
+  flex: none; padding: 4px 10px; margin-right: 8px; border-radius: 999px; background: var(--surface-2);
+  font-size: 13px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums;
+}
+.session-progress { padding: 0 16px 6px; background: var(--bg); }
+.session-progress .progress { height: 6px; }
+.session-body { padding-top: 12px; }
+.session-center { min-height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.session-skip { display: flex; justify-content: center; margin-top: 10px; }
+
+/* Tur arası tanıtım */
+.round-intro { max-width: 480px; margin: 0 auto; text-align: center; padding: 24px 8px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.round-intro-icon {
+  width: 76px; height: 76px; border-radius: 24px; display: flex; align-items: center; justify-content: center;
+  background: var(--primary-soft); color: var(--primary); margin-bottom: 4px;
+}
+.round-intro-icon svg { width: 38px; height: 38px; }
+.round-intro-step { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--primary); }
+.round-intro h2 { font-size: 24px; }
+.round-intro p { margin: 0; color: var(--text-2); }
+.round-intro .btn { margin-top: 8px; }
+.round-plan { width: 100%; display: flex; flex-direction: column; gap: 8px; margin: 6px 0; text-align: left; }
+.round-plan-item {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.round-plan-item.active { border-color: var(--primary); background: var(--primary-soft); }
+.round-plan-num {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--surface-2); color: var(--text-2); font-size: 13px; font-weight: 800;
+}
+.round-plan-item.active .round-plan-num { background: var(--primary); color: var(--on-primary); }
+.round-plan-title { font-weight: 700; font-size: 15px; }
+.round-plan-desc { font-size: 13px; color: var(--text-2); }
+.box-flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; color: var(--text-3); font-size: 13px; }
+
+/* ---------- Özet ("Kutulara ayır") ---------- */
+.sum-hero { text-align: center; padding: 8px 8px 4px; }
+.sum-emoji { font-size: 44px; line-height: 1; margin-bottom: 8px; }
+.sum-hero h2 { font-size: 22px; }
+.sum-hero p { margin: 8px 0 0; color: var(--text-2); font-size: 14px; }
+.sum-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.sum-tile { border-radius: 16px; padding: 14px; text-align: center; border: 1.5px solid var(--border); background: var(--surface); }
+.sum-tile b { display: block; font-size: 28px; line-height: 1.1; }
+.sum-tile span { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.sum-tile.ok { border-color: var(--success); background: var(--success-soft); }
+.sum-tile.ok b { color: var(--success); }
+.sum-tile.bad { border-color: var(--danger); background: var(--danger-soft); }
+.sum-tile.bad b { color: var(--danger); }
+.sum-counts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0 4px; }
+.sum-count { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 14px; font-weight: 600; }
+.sum-count b { font-variant-numeric: tabular-nums; }
+.sum-list { padding: 4px 0; margin-top: 12px; }
+.sum-row { display: flex; align-items: center; gap: 10px; padding: 10px 6px 10px 14px; }
+.sum-row + .sum-row { border-top: 1px solid var(--border); }
+.sum-mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.sum-mark svg { width: 14px; height: 14px; stroke-width: 3; }
+.sum-mark.ok { background: var(--success-soft); color: var(--success); }
+.sum-mark.bad { background: var(--danger-soft); color: var(--danger); }
+.sum-front { font-weight: 700; word-break: break-word; }
+.sum-back { font-size: 14px; color: var(--text-2); word-break: break-word; }
+.sum-move { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-3); margin-top: 2px; }
+.sum-more { width: 36px; height: 36px; flex: none; color: var(--text-3); }
+.sum-more svg { width: 20px; height: 20px; }
+.sum-hint { text-align: center; font-size: 13px; color: var(--text-3); margin: 10px 8px 0; }
+
+/* ---------- Bugün paneli ---------- */
+.today-streak {
+  display: inline-flex; align-items: center; gap: 4px; margin-right: 8px; padding: 6px 12px 6px 9px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); font-weight: 800; font-size: 15px; color: var(--text-3);
+}
+.today-streak svg { width: 20px; height: 20px; }
+.today-streak.on { color: var(--box-day); border-color: color-mix(in srgb, var(--box-day) 40%, var(--border)); }
+.today-hero { padding: 4px 4px 14px; }
+.today-date { font-size: 14px; font-weight: 600; color: var(--text-2); }
+.today-greet { font-size: 26px; font-weight: 800; margin-top: 2px; letter-spacing: -.01em; }
+.today-sub { margin-top: 4px; color: var(--text-2); }
+
+.task {
+  display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 20px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.task + .task { margin-top: 12px; }
+.task-top { display: flex; align-items: center; gap: 14px; }
+.task-icon { flex: none; width: 50px; height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center; }
+.task-icon svg { width: 26px; height: 26px; }
+.task-review .task-icon { background: color-mix(in srgb, var(--box-day) 16%, var(--surface)); color: var(--box-day); }
+.task-new .task-icon { background: var(--primary-soft); color: var(--primary); }
+.task-title { font-size: 14px; font-weight: 700; color: var(--text-2); }
+.task-count { font-size: 26px; font-weight: 800; line-height: 1.15; }
+.task-meta { font-size: 13px; color: var(--text-3); margin-top: 2px; }
+.task-badge {
+  align-self: flex-start; margin-left: auto; flex: none; padding: 3px 9px; border-radius: 999px;
+  background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 700;
+}
+.task-actions { display: flex; gap: 8px; }
+.task-actions .btn-primary, .task-actions .btn-secondary { flex: 1; }
+.task.is-done { flex-direction: row; align-items: center; gap: 12px; padding: 14px 18px; box-shadow: none; }
+.task.is-done .task-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--success-soft); color: var(--success); }
+.task.is-done .task-icon svg { width: 20px; height: 20px; stroke-width: 3; }
+.task.is-done .task-done-text { font-weight: 700; }
+
+.done-card {
+  text-align: center; padding: 26px 18px; border-radius: 22px; border: 1px solid var(--border); box-shadow: var(--shadow);
+  background: linear-gradient(160deg, var(--primary-soft), var(--surface) 70%);
+}
+.done-emoji { font-size: 52px; line-height: 1; }
+.done-card h2 { font-size: 23px; margin-top: 10px; }
+.done-card p { margin: 6px 0 0; color: var(--text-2); }
+.done-next { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 14px; font-weight: 600; }
+.done-next svg { width: 18px; height: 18px; color: var(--primary); }
+.done-card .btn { margin-top: 14px; }
+
+.today-boxes { padding: 14px 16px; }
+.tb-row { display: grid; grid-template-columns: 96px 1fr 44px; align-items: center; gap: 10px; padding: 6px 0; }
+.tb-label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.tb-bar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.tb-bar > div { height: 100%; border-radius: 999px; min-width: 0; transition: width .4s ease; }
+.tb-count { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px; }
+.tb-total { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-2); }
+
+.today-note { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); color: var(--text-2); font-size: 14px; margin-top: 12px; }
+.today-note svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+
+/* İlk açılış */
+.welcome { text-align: center; padding: 24px 4px 8px; }
+.welcome-icon {
+  width: 92px; height: 92px; border-radius: 28px; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center;
+  background: var(--primary-soft); color: var(--primary);
+}
+.welcome-icon svg { width: 48px; height: 48px; }
+.welcome h2 { font-size: 24px; }
+.welcome p { color: var(--text-2); margin: 10px auto 0; max-width: 420px; }
+.welcome-actions { display: flex; flex-direction: column; gap: 10px; margin: 24px 0 8px; }
+.welcome-steps { text-align: left; }
+.welcome-step { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; }
+.welcome-step + .welcome-step { border-top: 1px solid var(--border); }
+.welcome-step-num {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--primary-soft); color: var(--primary); font-size: 13px; font-weight: 800;
+}
+.welcome-step b { display: block; font-size: 15px; }
+.welcome-step span { font-size: 14px; color: var(--text-2); }

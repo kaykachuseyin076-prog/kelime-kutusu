@@ -131,7 +131,7 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 .btn-secondary { background: var(--surface-2); color: var(--text); }
 .btn-ghost { background: transparent; color: var(--primary); }
 .btn-danger { background: var(--danger-soft); color: var(--danger); }
-.btn-success { background: var(--success); color: #fff; }
+.btn-success { background: var(--success); color: var(--on-primary); }
 .btn-sm { min-height: 36px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
 .btn-lg { min-height: 56px; font-size: 18px; }
 .btn-block { display: flex; width: 100%; }

@@ -1,0 +1,116 @@
+/* Soru bileşenleri (FlipQuestion, ChoiceQuestion, TypeQuestion) ve kutu etiketi. Yalnızca theme.css değişkenleri. */
+.srs-q { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 560px; margin: 0 auto; }
+
+/* Uzun metinler küçülür */
+.flip-term.srs-term { line-height: 1.2; }
+.flip-term.srs-term-m { font-size: 25px; }
+.flip-term.srs-term-s { font-size: 21px; }
+.flip-term.srs-term-xs { font-size: 17px; font-weight: 600; }
+
+.srs-speak { color: var(--text-2); }
+.srs-speak:active { color: var(--primary); }
+
+.srs-actions { min-height: 56px; }
+.srs-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.srs-grade .btn { width: 100%; padding: 0 12px; }
+
+/* Soru kartı (çoktan seçmeli / yazma) */
+.srs-prompt {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  min-height: 170px; padding: 40px 20px 28px; border-radius: 22px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.srs-instr {
+  display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--text-3); margin: 4px 4px -4px;
+}
+
+/* Şıklar */
+.srs-choices { display: flex; flex-direction: column; gap: 10px; }
+.srs-choice {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 14px;
+  border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 17px; font-weight: 500; text-align: left; cursor: pointer;
+  transition: transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
+}
+.srs-choice:active { transform: scale(.985); }
+.srs-choice:disabled { cursor: default; }
+.srs-choice.is-correct, .srs-choice.is-wrong { color: var(--text); }
+.srs-choice.is-dim { opacity: .45; }
+.srs-choice-text { flex: 1; min-width: 0; word-break: break-word; }
+.srs-choice-num {
+  flex: none; width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface-2); color: var(--text-2); font-size: 13px; font-weight: 700;
+}
+.srs-choice-num svg { width: 16px; height: 16px; stroke-width: 3; }
+.srs-choice.is-correct .srs-choice-num { background: var(--success); color: var(--surface); }
+.srs-choice.is-wrong .srs-choice-num { background: var(--danger); color: var(--surface); }
+
+/* Yazma */
+.srs-typeform { display: flex; flex-direction: column; gap: 10px; }
+.srs-type-input { font-size: 18px; min-height: 54px; }
+.srs-type-input.is-correct, .srs-type-input.is-wrong, .srs-type-input.is-almost { color: var(--text); }
+
+/* Geri bildirim kutusu */
+.srs-feedback {
+  display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; border: 1.5px solid var(--border);
+  animation: up .2s ease;
+}
+.srs-feedback.ok { background: var(--success-soft); border-color: var(--success); }
+.srs-feedback.bad { background: var(--danger-soft); border-color: var(--danger); }
+.srs-feedback.almost { background: var(--warning-soft); border-color: var(--warning); }
+.srs-feedback-title { font-size: 17px; font-weight: 800; }
+.srs-feedback.ok .srs-feedback-title { color: var(--success); }
+.srs-feedback.bad .srs-feedback-title { color: var(--danger); }
+.srs-feedback.almost .srs-feedback-title { color: var(--warning); }
+.srs-feedback-line { color: var(--text); font-size: 16px; word-break: break-word; }
+.srs-feedback-note { color: var(--text-2); font-size: 14px; }
+.srs-yours { color: var(--text-2); font-size: 15px; }
+.srs-feedback .srs-extras { margin: 0; text-align: left; }
+.srs-feedback .btn { margin-top: 4px; }
+.srs-override {
+  align-self: center; border: none; background: none; padding: 6px 8px; cursor: pointer;
+  color: var(--text-2); font-size: 14px; text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* Örnek cümle / not */
+.srs-extras { margin-top: 14px; max-width: 100%; }
+.srs-example { font-style: italic; color: var(--text-2); font-size: 15px; line-height: 1.4; }
+.srs-note { margin-top: 6px; font-size: 13px; color: var(--text-3); }
+
+/* Kutu etiketi */
+.srs-boxchip {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 5px 12px; border-radius: 999px;
+  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; flex: none;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+  transition: transform .08s ease, background .15s ease;
+}
+.srs-boxchip:active { transform: scale(.95); }
+.srs-boxchip.is-static { cursor: default; }
+.srs-boxchip-new { border-color: var(--box-new); }
+.srs-boxchip-day { border-color: var(--box-day); }
+.srs-boxchip-week { border-color: var(--box-week); }
+.srs-boxchip-month { border-color: var(--box-month); }
+.srs-boxchip-learned { border-color: var(--box-learned); }
+.srs-boxchip-new { background: color-mix(in srgb, var(--box-new) 14%, var(--surface)); }
+.srs-boxchip-day { background: color-mix(in srgb, var(--box-day) 14%, var(--surface)); }
+.srs-boxchip-week { background: color-mix(in srgb, var(--box-week) 16%, var(--surface)); }
+.srs-boxchip-month { background: color-mix(in srgb, var(--box-month) 14%, var(--surface)); }
+.srs-boxchip-learned { background: color-mix(in srgb, var(--box-learned) 14%, var(--surface)); }
+
+/* Kutu seçme sayfası */
+.srs-picker-sub { margin: -6px 0 12px; }
+.srs-picker { display: flex; flex-direction: column; gap: 8px; }
+.srs-picker-opt {
+  display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; border-radius: 14px;
+  border: 1.5px solid var(--border); background: var(--surface); color: var(--text); text-align: left; cursor: pointer;
+}
+.srs-picker-opt.active { border-color: var(--primary); background: var(--primary-soft); }
+.srs-picker-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.srs-picker-label { display: block; font-weight: 700; }
+.srs-picker-desc { display: block; font-size: 13px; color: var(--text-2); }
+.srs-picker-check { width: 22px; height: 22px; color: var(--primary); flex: none; }
+
+/* Koyu temada açık yeşil üzerinde beyaz yazı okunmuyor: soru düğmelerinde koyu yazı kullan. */
+:root[data-theme='dark'] .srs-q .btn-success { color: var(--on-primary); }
