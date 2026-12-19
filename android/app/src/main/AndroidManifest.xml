@@ -32,4 +32,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Günlük hatırlatma tam saatinde gelsin (kişisel APK; Play Store'da kullanılmaz) -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
 </manifest>

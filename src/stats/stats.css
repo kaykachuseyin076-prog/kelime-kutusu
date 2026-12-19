@@ -1,0 +1,103 @@
+/* İstatistik ekranı. Yalnızca theme.css değişkenleri; açık ve koyu temada çalışır. */
+.st-wrap { max-width: 560px; margin: 0 auto; }
+.st-body .section-title { margin-top: 22px; }
+.st-card-sub { font-size: 13px; color: var(--text-2); margin-bottom: 12px; }
+.st-empty { padding: 0; }
+
+/* Seri */
+.st-streak { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
+.st-flame {
+  flex: none; width: 56px; height: 56px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+  background: var(--surface-2); color: var(--text-3);
+}
+.st-flame svg { width: 30px; height: 30px; }
+.st-flame.on { background: color-mix(in srgb, var(--box-day) 16%, var(--surface)); color: var(--box-day); }
+.st-streak-num { font-size: 30px; font-weight: 800; line-height: 1.05; }
+.st-streak-num span { font-size: 15px; font-weight: 600; color: var(--text-2); }
+.st-streak-side {
+  flex: none; display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: 6px; row-gap: 2px;
+  padding-left: 12px; border-left: 1px solid var(--border);
+}
+.st-streak-side b { font-size: 18px; text-align: right; }
+.st-streak-side span { font-size: 12px; color: var(--text-2); }
+
+/* Bugün kutucukları */
+.st-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.st-tiles .card + .card { margin-top: 0; }
+.st-tile { padding: 14px 10px; text-align: center; }
+.st-tile b { display: block; font-size: 26px; line-height: 1.1; font-weight: 800; }
+.st-tile span { font-size: 12px; font-weight: 600; color: var(--text-2); }
+
+/* Kutular */
+.st-boxrow { display: grid; grid-template-columns: 92px 1fr 78px; align-items: center; gap: 10px; padding: 6px 0; }
+.st-boxlabel { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.st-boxtrack { height: 12px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.st-boxbar { display: block; height: 100%; border-radius: 0 4px 4px 0; transition: width .4s ease; }
+.st-boxval { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st-boxval span { color: var(--text-3); font-size: 12px; margin-left: 2px; }
+
+/* Isı haritası */
+.st-heat-grid { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 6px; row-gap: 4px; }
+.st-heat-months, .st-heat-cells { grid-column: 2; display: grid; grid-template-columns: repeat(var(--weeks), minmax(0, 1fr)); column-gap: 4px; }
+.st-heat-months { grid-row: 1; font-size: 11px; font-weight: 600; color: var(--text-3); height: 15px; }
+.st-heat-months span { grid-row: 1; white-space: nowrap; overflow: visible; }
+.st-heat-days { grid-column: 1; grid-row: 2; display: grid; grid-template-rows: repeat(7, minmax(0, 1fr)); row-gap: 4px; font-size: 10px; color: var(--text-3); }
+.st-heat-days span { display: flex; align-items: center; }
+.st-heat-cells { grid-row: 2; grid-template-rows: repeat(7, auto); row-gap: 4px; }
+.st-cell { display: block; width: 100%; aspect-ratio: 1; border: none; padding: 0; border-radius: 4px; background: var(--surface-2); cursor: pointer; }
+.st-cell.l1 { background: color-mix(in srgb, var(--primary) 34%, var(--surface-2)); }
+.st-cell.l2 { background: color-mix(in srgb, var(--primary) 50%, var(--surface-2)); }
+.st-cell.l3 { background: color-mix(in srgb, var(--primary) 74%, var(--surface-2)); }
+.st-cell.l4 { background: var(--primary); }
+.st-cell.future { background: transparent; cursor: default; }
+.st-cell.sel { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+.st-heat-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 12px; color: var(--text-2); }
+.st-heat-detail { min-height: 18px; }
+.st-heat-detail b { color: var(--text); font-weight: 600; }
+.st-heat-legend { display: inline-flex; align-items: center; gap: 3px; flex: none; color: var(--text-3); }
+.st-heat-legend .st-cell { width: 11px; height: 11px; border-radius: 3px; cursor: default; }
+
+/* Sütun grafikleri */
+.st-chart-head { display: flex; gap: 16px; margin-bottom: 10px; font-size: 13px; color: var(--text-2); }
+.st-legend { display: inline-flex; align-items: center; gap: 6px; }
+.st-legend b { color: var(--text); }
+.st-key { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.st-key.ok { background: var(--success); }
+.st-key.bad { background: var(--danger); }
+.st-bars { position: relative; display: flex; height: 168px; padding: 18px 0 0 28px; }
+.st-grid { position: absolute; left: 0; right: 0; top: 18px; bottom: 22px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.st-grid span { position: relative; height: 0; margin-left: 28px; border-top: 1px solid var(--border); }
+.st-grid i { position: absolute; left: -28px; top: -7px; width: 22px; text-align: right; font-style: normal; font-size: 10px; line-height: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.st-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; border: none; background: none; padding: 0; color: inherit; cursor: pointer; border-radius: 8px; }
+div.st-col { cursor: default; }
+.st-plot { position: relative; flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.st-stack { position: relative; width: 60%; max-width: 24px; display: flex; flex-direction: column; gap: 2px; }
+.st-seg { display: block; min-height: 2px; }
+.st-seg:first-of-type { border-radius: 4px 4px 0 0; }
+.st-seg.ok { background: var(--success); }
+.st-seg.bad { background: var(--danger); }
+.st-seg.due { background: var(--primary); }
+.st-col-val { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding-bottom: 3px; font-size: 11px; font-weight: 700; color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.st-col-label { height: 22px; display: flex; align-items: flex-end; font-size: 11px; font-weight: 600; color: var(--text-3); white-space: nowrap; }
+.st-col.sel .st-col-label { color: var(--text); }
+.st-col.sel .st-stack { filter: brightness(1.08); }
+.st-chart-detail { margin-top: 10px; font-size: 12px; color: var(--text-2); }
+.st-chart-detail b { color: var(--text); font-weight: 600; }
+.st-overdue { color: var(--warning); font-weight: 600; }
+
+/* En zor kelimeler */
+.st-hard { padding: 4px 0; }
+.st-hard-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; color: var(--text); }
+.st-hard-row + .st-hard-row { border-top: 1px solid var(--border); }
+.st-hard-row:active { background: var(--surface-2); }
+.st-hard-rank {
+  flex: none; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--danger-soft); color: var(--danger); font-size: 12px; font-weight: 800;
+}
+.st-hard-en { display: block; font-weight: 700; word-break: break-word; }
+.st-hard-tr { display: block; font-size: 14px; color: var(--text-2); word-break: break-word; }
+.st-hard-deck { display: block; font-size: 12px; color: var(--text-3); margin-top: 1px; }
+.st-hard-count { flex: none; text-align: right; font-size: 13px; color: var(--text-2); }
+.st-hard-count b { color: var(--danger); font-size: 16px; }
+.st-hard-count span { display: block; font-size: 11px; color: var(--text-3); }
+.st-chev { flex: none; width: 16px; height: 16px; color: var(--text-3); transform: rotate(180deg); }
