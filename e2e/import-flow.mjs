@@ -1,0 +1,68 @@
+import { createRequire } from 'node:module';
+import { readFileSync, mkdirSync } from 'node:fs';
+const require = createRequire(new URL('../package.json', import.meta.url));
+const { chromium, devices } = createRequire(import.meta.url)('playwright');
+const { preview } = await import(require.resolve('vite'));
+const fx = (f) => readFileSync(new URL(`../src/import/fixtures/${f}`, import.meta.url), 'utf8');
+const src = ['realistic-mixed.txt', 'mixed-direction.txt', 'holdout-mixed.txt', 'phrasal-sb-sth.txt', 'dash-numbered.txt', 'reversed-equals.txt', 'no-turkish-letters.txt', 'examples.txt'].map(fx).join('\n');
+let text = '';
+while (text.split('\n').length < 600) text += src + '\n';
+text = text.split('\n').slice(0, 600).join('\n');
+const shots = 'e2e/screenshots';
+mkdirSync(shots, { recursive: true });
+const server = await preview({ build: { outDir: 'dist' }, preview: { port: 0, host: '127.0.0.1' }, logLevel: 'silent' });
+const url = server.resolvedUrls.local[0];
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ ...devices['Pixel 7'], deviceScaleFactor: 1 });
+// Telefon hızını kabaca taklit: CPU 4x yavaşlat
+const page = await ctx.newPage();
+const cdp = await ctx.newCDPSession(page);
+await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+const errors = [];
+page.on('pageerror', (e) => { errors.push(e.message); console.error('SAYFA HATASI:', e.message); });
+page.on('console', (m) => m.type() === 'error' && console.error('KONSOL:', m.text()));
+await page.goto(`${url}#/import`);
+await page.waitForSelector('#imp-text');
+await page.fill('#imp-name', 'Gece listesi');
+const t0 = Date.now();
+await page.fill('#imp-text', text);
+await page.waitForSelector('[data-testid=import-list] .imp-row');
+const ms = Date.now() - t0;
+const parseMs = await page.getAttribute('[data-testid=import-summary]', 'data-parse-ms');
+const summary = await page.textContent('.imp-summary-line');
+console.log(`600 satır: yapıştır→liste ${ms} ms (CPU 4x yavaş), ayrıştırma ${parseMs} ms; özet: ${summary}`);
+await page.screenshot({ path: `${shots}/1-preview.png` });
+// Kontrol et filtresi
+await page.click('.segmented button:nth-child(2)');
+await page.waitForTimeout(150);
+await page.screenshot({ path: `${shots}/2-check.png` });
+await page.click('.segmented button:nth-child(1)');
+// İlk satırı yer değiştir, ikincisini düzenle
+const firstBefore = await page.textContent('.imp-row:nth-child(1) .imp-en');
+await page.click('.imp-row:nth-child(1) .imp-swap');
+const firstAfter = await page.textContent('.imp-row:nth-child(1) .imp-en');
+console.log('yer değiştir:', firstBefore, '→', firstAfter);
+await page.click('.imp-row:nth-child(1) .imp-swap');
+await page.click('.imp-row:nth-child(2) .imp-act');
+await page.fill('.imp-editor input[lang=tr]', 'bol, çok, bereketli');
+await page.screenshot({ path: `${shots}/3-edit.png` });
+await page.click('.imp-editor button:has-text("Kaydet")');
+const edited = await page.textContent('.imp-row:nth-child(2) .imp-tr');
+console.log('düzenleme:', edited);
+// Dark mode screenshot of preview
+await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
+await page.screenshot({ path: `${shots}/4-dark.png` });
+const btn = await page.textContent('[data-testid=import-submit]');
+const expected = Number(btn.match(/\d+/)[0]);
+await page.click('[data-testid=import-submit]');
+// hatalı satır varsa onay sayfası
+const okBtn = page.locator('.sheet button:has-text("Aktar")');
+if (await okBtn.isVisible().catch(() => false)) await okBtn.click();
+await page.waitForFunction(() => /#\/deck\/[^/]+$/.test(location.hash), null, { timeout: 15000 });
+const count = await page.evaluate(() => window.__kk.db.entries.count());
+const deckName = await page.evaluate(() => window.__kk.db.decks.toArray().then((d) => d.map((x) => x.name)));
+const ed = await page.evaluate(() => window.__kk.db.entries.toArray().then((es) => es.find((e) => e.tr === 'bol, çok, bereketli')?.en));
+console.log(`buton: "${btn}" → sete gidildi: ${await page.evaluate(() => location.hash)}; db kayıt sayısı ${count} (beklenen ${expected}); setler ${deckName}; düzenlenen kayıt en=${ed}`);
+await browser.close();
+await server.close();
+if (errors.length || count !== expected ) process.exit(1);
